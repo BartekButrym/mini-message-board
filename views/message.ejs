@@ -9,7 +9,7 @@
     <article>
       <p><span style="font-weight: 500; color: #526D82">Author:</span> <%= message.user %></p>
       <p><span style="font-weight: 500; color: #526D82">Message:</span> <%= message.text %></p>
-      <p><span style="font-weight: 500; color: #526D82">Published at:</span> <%= message.added %></p>
+      <p><span style="font-weight: 500; color: #526D82">Published at:</span> <%= message.added.toLocaleString() %></p>
     </article>
     
   </body>
