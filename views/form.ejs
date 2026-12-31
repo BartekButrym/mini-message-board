@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+ <%- include('../ui/head', { pageTitle: "Home" }) %>
+  <body>
+    <%- include('../ui/navbar', { links: links }) %>
+    <hr />
+    <h1><%= title %></h1>
+
+    <form method="POST" action="/new" style="max-width: 760px; margin: 0 auto;">
+        <input type="text" name="author" placeholder="Author name" aria-label="Author name">
+        <textarea
+            name="text"
+            placeholder="Message"
+            aria-label="Message"
+        ></textarea>
+        <button type="submit">Send</button>
+    </form>
+
+  </body>
+</html>

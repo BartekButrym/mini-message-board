@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+ <%- include('../ui/head', { pageTitle: "Home" }) %>
+  <body>
+    <%- include('../ui/navbar', { links: links }) %>
+    <hr />
+    <h1><%= title %></h1>
+
+    <ul style="max-width: 760px;">
+        <% for (let i = 0; i < messages.length; i++) { %>
+            <li style="display: flex; gap: 5rem;">
+                <div>
+                    <p style="margin-bottom: 0; font-size: 16px;">
+                        <span style="font-weight: 500;"><%= messages[i].user %></span>
+                        <span style="font-weight: 500; color: #526D82"><%= messages[i].added.toLocaleDateString() %></span>
+                    </p>
+                    <p><%= messages[i].text %></p>
+                </div>
+                <div style="margin-left: auto;">
+                    <button onclick="navigate('<%= messages[i].id %>')">Details</button>
+                </div>
+            </li>
+        <% } %>
+    </ul>
+
+    <script>
+        function navigate(id) {
+            window.location.href = `/message/${id}`
+        }
+    </script>
+  </body>
+</html>
